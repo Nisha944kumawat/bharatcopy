@@ -6,25 +6,25 @@ const brands = [
   {
     id: 1,
     image: "/brand1.png",
-    name: "Negi",
+    name: "Hawamahal",
   },
 
   {
     id: 2,
     image: "/brand2.png",
-    name: "Hawamahal",
+    name: "Tiago",
   },
 
   {
     id: 3,
     image: "/brand3.png",
-    name: "Tiago",
+    name: "Yuvraj",
   },
 
   {
     id: 4,
     image: "/brand4.png",
-    name: "Yuvraj",
+    name: "Negi",
   },
 ];
 

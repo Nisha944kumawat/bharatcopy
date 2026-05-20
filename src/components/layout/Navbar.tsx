@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 import { useState } from "react";
 
@@ -19,8 +20,19 @@ export default function Navbar() {
     "Contact Us",
   ];
 
+  // Call Number
+  const phoneNumber = "+919351022500";
+
+  // WhatsApp Message
+  const whatsappMessage = `Hello 👋
+
+I am interested in bulk orders of notebooks & exam copies with custom branding.
+Please share quotation and product details. 😊`;
+
   // WhatsApp Link
-  const whatsappLink = "https://wa.me/919351022500";
+  const whatsappLink = `https://wa.me/919351022500?text=${encodeURIComponent(
+    whatsappMessage
+  )}`;
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-white border-b border-gray-200 shadow-sm py-1">
@@ -65,15 +77,15 @@ export default function Navbar() {
 
           {/* RIGHT SIDE BUTTONS */}
           <div className="flex items-center gap-4">
-            {/* ORDER NOW BUTTON */}
+
+            {/* CALL BUTTON */}
             <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`tel:${phoneNumber}`}
               className="
                 hidden sm:flex
                 items-center
                 justify-center
+                gap-2
                 px-5
                 py-3
                 rounded-full
@@ -91,7 +103,8 @@ export default function Navbar() {
                 shadow-md
               "
             >
-              Buy Now
+              <Phone size={18} />
+              {phoneNumber}
             </a>
 
             {/* B2B ORDERS BUTTON */}
@@ -103,6 +116,7 @@ export default function Navbar() {
                 hidden sm:flex
                 items-center
                 justify-center
+                gap-2
                 px-5
                 py-3
                 rounded-full
@@ -119,6 +133,7 @@ export default function Navbar() {
                 shadow-md
               "
             >
+              <FaWhatsapp size={18} />
               Bulk Orders
             </a>
 
@@ -166,12 +181,15 @@ export default function Navbar() {
 
               {/* MOBILE BUTTONS */}
               <div className="flex flex-col gap-4 mt-5">
+
                 <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`tel:${phoneNumber}`}
                   className="
                     w-full
+                    flex
+                    items-center
+                    justify-center
+                    gap-2
                     text-center
                     px-5
                     py-3
@@ -187,7 +205,8 @@ export default function Navbar() {
                     border-[#A92683]
                   "
                 >
-                  Buy Now
+                  <Phone size={18} />
+                  {phoneNumber}
                 </a>
 
                 <a
@@ -196,6 +215,10 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                   className="
                     w-full
+                    flex
+                    items-center
+                    justify-center
+                    gap-2
                     text-center
                     px-5
                     py-3
@@ -210,6 +233,7 @@ export default function Navbar() {
                     hover:text-white
                   "
                 >
+                  <FaWhatsapp size={18} />
                   Bulk Orders
                 </a>
               </div>
